@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.view.children
 import androidx.fragment.app.Fragment
 import com.example.calculator.RPNLogic.RPNCalculator
@@ -47,39 +48,56 @@ class CalculatorFragment : Fragment() {
 
                 "operation" -> {
                     child.setOnClickListener {
-                        output?.append((child as Button).text)
+                        if (!output?.text.isNullOrEmpty()) {
+                            val lastSymbol = output?.text!!.last()
+
+                            if (lastSymbol.isDigit() || lastSymbol == ')') {
+                                output?.append((child as Button).text)
+                            }
+                        }
                     }
                 }
 
                 "parenthesis" -> {
                     child.setOnClickListener {
-                        if (output?.text?.isNotEmpty() == true) {
+                        if (!output?.text.isNullOrEmpty()) {
                             val expression : CharSequence = output?.text!!
-                            val countOpens = expression.count { it == '(' }
-                            val countCloses = expression.count { it == ')' }
-                            if (expression.last().isDigit() && countOpens > countCloses){
+                            val lastSymbol = expression.last()
+                            val opensCount = expression.count { it == '(' }
+                            val closesCount = expression.count { it == ')' }
+
+                            if (lastSymbol.isDigit() && opensCount > closesCount){
                                 output?.append(")")
                             }
-                            else if (!expression.last().isDigit() && expression.last() != ')'){
+                            else if (!lastSymbol.isDigit() && lastSymbol != ')') {
                                 output?.append("(")
                             }
+                        }
+                        else {
+                            output?.append("(")
                         }
                     }
                 }
 
                 "equal" -> {
                     child.setOnClickListener {
-                        if (output?.text != null) {
-                            val answer = RPNCalculator(output?.text.toString()).answer
-                            output?.text = answer
+                        try{
+                            if (output?.text != null) {
+                                val answer = RPNCalculator(output?.text.toString()).answer
+                                output?.text = answer
+                            }
+                        }
+                        catch (e : Exception) {
+                            Toast.makeText(context, "Произошла ошибка!", Toast.LENGTH_SHORT)
+                                .show()
                         }
                     }
                 }
 
                 "backspace" -> {
                     child.setOnClickListener {
-                        val len = output?.text?.length
-                        if (len != null && len != 0) {
+                        if (!output?.text.isNullOrEmpty()) {
+                            val len = output?.text?.length!!
                             output?.text = output?.text?.subSequence(0, len-1)
                         }
                     }

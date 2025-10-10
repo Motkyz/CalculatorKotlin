@@ -16,7 +16,7 @@
         android:background="#E9ECF1"
         style="@style/Calculator.Output"
         />
-    
+
     <View
         android:layout_width="match_parent"
         android:layout_height="435dp"

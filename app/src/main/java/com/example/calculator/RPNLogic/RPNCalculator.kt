@@ -1,5 +1,7 @@
 package com.example.calculator.RPNLogic
 
+import kotlin.math.roundToInt
+
 class RPNCalculator (expression: String) {
     private val _answer : Double
     val answer : String
@@ -36,7 +38,7 @@ class RPNCalculator (expression: String) {
             tokens.add(TokenCreator.create(buffer.toString()))
         }
 
-        println(tokens.joinToString())
+        println("Parsed expression: ${tokens.joinToString()}")
         return tokens
     }
 
@@ -82,7 +84,7 @@ class RPNCalculator (expression: String) {
             opers.removeAt(opers.lastIndex)
         }
 
-        println(rpnTokens.joinToString())
+        println("Tokens in rpn: ${rpnTokens.joinToString()}")
         return rpnTokens
     }
 
@@ -102,7 +104,7 @@ class RPNCalculator (expression: String) {
             }
         }
 
-        println(answer)
+        println("Answer: ${answer}")
         return answer
     }
 }
