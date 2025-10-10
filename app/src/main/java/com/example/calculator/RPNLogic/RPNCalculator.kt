@@ -1,43 +1,38 @@
 package com.example.calculator.RPNLogic
 
-import android.graphics.Path.Op
-
 class RPNCalculator (expression: String) {
-    val answer : Double
-    var tokens : MutableList<Token>
-    var rpnTokens : MutableList<Token>
+    private val _answer : Double
+    val answer : String
+        get() = _answer.toString()
+    private var tokens : MutableList<Token>
+    private var rpnTokens : MutableList<Token>
 
     init{
-        tokens = parseExression(expression)
-        rpnTokens = transfromToRPN(tokens)
-        answer = calculate(rpnTokens)
+        tokens = parseExpression(expression)
+        rpnTokens = transformToRPN(tokens)
+        _answer = calculate(rpnTokens)
     }
 
-    fun parseExression(expression : String) : MutableList<Token> {
-        var tokens = mutableListOf<Token>()
+    private fun parseExpression(expression : String) : MutableList<Token> {
+        val tokens = mutableListOf<Token>()
 
-        var buffer = StringBuilder()
+        val buffer = StringBuilder()
 
-        var i : Int = 0
-        while (i != expression.length){
-            var symbol = expression[i]
-
-            if (symbol.isDigit()){
+        for (symbol in expression) {
+            if (symbol.isDigit() || symbol == '.'){
                 buffer.append(symbol)
             }
             else {
-                if (buffer.length != 0){
+                if (buffer.isNotEmpty()){
                     tokens.add(TokenCreator.create(buffer.toString()))
                     buffer.clear()
                 }
 
                 tokens.add(TokenCreator.create(symbol.toString()))
             }
-
-            i++
         }
 
-        if (buffer.length != 0) {
+        if (buffer.isNotEmpty()) {
             tokens.add(TokenCreator.create(buffer.toString()))
         }
 
@@ -45,9 +40,9 @@ class RPNCalculator (expression: String) {
         return tokens
     }
 
-    fun transfromToRPN(tokens : MutableList<Token>) : MutableList<Token> {
-        var rpnTokens = mutableListOf<Token>()
-        var opers = mutableListOf<Token>()
+    private fun transformToRPN(tokens : MutableList<Token>) : MutableList<Token> {
+        val rpnTokens = mutableListOf<Token>()
+        val opers = mutableListOf<Token>()
 
         for (token : Token in tokens){
             if (token is Number){
@@ -67,7 +62,7 @@ class RPNCalculator (expression: String) {
             }
             else if (token is Operation) {
                 if (opers.isNotEmpty() && opers.last() is Operation){
-                    if (opers.last() as Operation >= token as Operation) {
+                    if (opers.last() as Operation >= token) {
                         rpnTokens.add(opers.last())
                         opers.removeAt(opers.lastIndex)
                         opers.add(token)
@@ -82,7 +77,7 @@ class RPNCalculator (expression: String) {
             }
         }
 
-        while (opers.count() != 0){
+        while (opers.isNotEmpty()){
             rpnTokens.add(opers.last())
             opers.removeAt(opers.lastIndex)
         }
@@ -91,9 +86,9 @@ class RPNCalculator (expression: String) {
         return rpnTokens
     }
 
-    fun calculate(rpnTokens : MutableList<Token>) : Double {
-        var answer : Double = 0.0
-        var numbers = mutableListOf<Double>()
+    private fun calculate(rpnTokens : MutableList<Token>) : Double {
+        var answer = 0.0
+        val numbers = mutableListOf<Double>()
 
         for (token in rpnTokens){
             if (token is Number){
