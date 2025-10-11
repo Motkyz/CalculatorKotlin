@@ -66,6 +66,12 @@ class CalculatorFragment : Fragment() {
                             if (lastSymbol.isDigit() || lastSymbol == ')') {
                                 addSymbol((child as Button).text)
                             }
+                            else if ((child as Button).text == "-" && lastSymbol == '('){
+                                addSymbol(child.text)
+                            }
+                        }
+                        else if ((child as Button).text == "-") {
+                            addSymbol(child.text)
                         }
                     }
                 }
@@ -97,7 +103,12 @@ class CalculatorFragment : Fragment() {
                         try{
                             if (!output?.text.isNullOrEmpty()) {
                                 val answer = RPNCalculator(output?.text.toString()).answer
-                                output?.text = answer
+                                if (answer == answer.toInt().toDouble()) {
+                                    output?.text = answer.toInt().toString()
+                                }
+                                else {
+                                    output?.text = answer.toString()
+                                }
                             }
                         }
                         catch (e : Exception) {

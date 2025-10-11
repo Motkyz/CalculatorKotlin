@@ -1,11 +1,9 @@
 package com.example.calculator.RPNLogic
 
-import kotlin.math.roundToInt
-
 class RPNCalculator (expression: String) {
     private val _answer : Double
-    val answer : String
-        get() = _answer.toString()
+    val answer : Double
+        get() = _answer
     private var tokens : MutableList<Token>
     private var rpnTokens : MutableList<Token>
 
@@ -17,12 +15,23 @@ class RPNCalculator (expression: String) {
 
     private fun parseExpression(expression : String) : MutableList<Token> {
         val tokens = mutableListOf<Token>()
-
         val buffer = StringBuilder()
+        var prevSymbol = ' '
 
         for (symbol in expression) {
-            if (symbol.isDigit() || symbol == '.'){
+            if (symbol.isDigit() || symbol == '.') {
                 buffer.append(symbol)
+            }
+            else if (symbol == '-' && !(prevSymbol.isDigit() || prevSymbol == ')')) {
+                if (buffer.isNotEmpty() )
+                {
+                    tokens.add(TokenCreator.create(buffer.toString()))
+                    buffer.clear()
+                    buffer.append(symbol)
+                }
+                else  {
+                    buffer.append(symbol)
+                }
             }
             else {
                 if (buffer.isNotEmpty()){
@@ -32,6 +41,8 @@ class RPNCalculator (expression: String) {
 
                 tokens.add(TokenCreator.create(symbol.toString()))
             }
+
+            prevSymbol = symbol
         }
 
         if (buffer.isNotEmpty()) {

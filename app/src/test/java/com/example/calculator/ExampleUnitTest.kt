@@ -13,14 +13,28 @@ import org.junit.Assert.*
 class ExampleUnitTest {
 
     @Test
-    fun rpn() {
-        var answer = RPNCalculator("2+2*2").answer.toDouble()
+    fun base() {
+        var answer = RPNCalculator("2+2*2").answer
         assertEquals(6.0,answer, 0.0)
-        answer = RPNCalculator("2*2+2").answer.toDouble()
+        answer = RPNCalculator("2*2+2").answer
         assertEquals(6.0,answer, 0.0)
-        answer = RPNCalculator("(2*2)+2").answer.toDouble()
+        answer = RPNCalculator("(2*2)+2").answer
         assertEquals(6.0,answer, 0.0)
-        answer = RPNCalculator("2*(2+2)").answer.toDouble()
+        answer = RPNCalculator("2*(2+2)").answer
         assertEquals(8.0,answer, 0.0)
+    }
+
+    @Test
+    fun minusCheck() {
+        var answer = RPNCalculator("-2+2*2").answer
+        assertEquals(2.0,answer, 0.0)
+        answer = RPNCalculator("-2+1").answer
+        assertEquals(-1.0,answer, 0.0)
+        answer = RPNCalculator("-2.0+1").answer
+        assertEquals(-1.0,answer, 0.0)
+        answer = RPNCalculator("1-(-1+1)").answer
+        assertEquals(1.0,answer, 0.0)
+        answer = RPNCalculator("-1-(-1+1)-1").answer
+        assertEquals(-2.0,answer, 0.0)
     }
 }

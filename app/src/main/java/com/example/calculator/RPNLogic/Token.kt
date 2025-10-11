@@ -1,7 +1,6 @@
 package com.example.calculator.RPNLogic
 
-open class Token {
-}
+open class Token {}
 
 class Number(private val _value : String) : Token() {
 
@@ -15,8 +14,8 @@ class Number(private val _value : String) : Token() {
 
 class Operation(private val _value : String) : Token() {
 
-    val value = _value
-    val priority : Int
+    private val value = _value
+    private val priority : Int
 
     private val priorities : Map<String, Int> = mapOf<String, Int>(
         "+" to 1,
