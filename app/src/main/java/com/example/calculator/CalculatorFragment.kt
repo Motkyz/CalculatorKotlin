@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.HorizontalScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.view.children
@@ -17,7 +18,6 @@ class CalculatorFragment : Fragment() {
     private var _binding: CalculatorFragmentBinding? = null
     private val binding: CalculatorFragmentBinding
         get() = requireNotNull(_binding)
-
 
     private var output : TextView? = null
 
@@ -42,7 +42,19 @@ class CalculatorFragment : Fragment() {
 
                 "number" -> {
                     child.setOnClickListener {
-                    output?.append((child as Button).text)
+                        addSymbol((child as Button).text)
+                    }
+                }
+
+                "separator" -> {
+                    child.setOnClickListener {
+                        if (!output?.text.isNullOrEmpty()) {
+                            val lastSymbol = output?.text!!.last()
+
+                            if (lastSymbol.isDigit()) {
+                                addSymbol(".")
+                            }
+                        }
                     }
                 }
 
@@ -52,7 +64,7 @@ class CalculatorFragment : Fragment() {
                             val lastSymbol = output?.text!!.last()
 
                             if (lastSymbol.isDigit() || lastSymbol == ')') {
-                                output?.append((child as Button).text)
+                                addSymbol((child as Button).text)
                             }
                         }
                     }
@@ -66,15 +78,16 @@ class CalculatorFragment : Fragment() {
                             val opensCount = expression.count { it == '(' }
                             val closesCount = expression.count { it == ')' }
 
-                            if (lastSymbol.isDigit() && opensCount > closesCount){
-                                output?.append(")")
+                            if (((lastSymbol.isDigit() || lastSymbol == ')')
+                                        && opensCount > closesCount)){
+                                addSymbol(")")
                             }
                             else if (!lastSymbol.isDigit() && lastSymbol != ')') {
-                                output?.append("(")
+                                addSymbol("(")
                             }
                         }
                         else {
-                            output?.append("(")
+                            addSymbol("(")
                         }
                     }
                 }
@@ -82,7 +95,7 @@ class CalculatorFragment : Fragment() {
                 "equal" -> {
                     child.setOnClickListener {
                         try{
-                            if (output?.text != null) {
+                            if (!output?.text.isNullOrEmpty()) {
                                 val answer = RPNCalculator(output?.text.toString()).answer
                                 output?.text = answer
                             }
@@ -97,8 +110,8 @@ class CalculatorFragment : Fragment() {
                 "backspace" -> {
                     child.setOnClickListener {
                         if (!output?.text.isNullOrEmpty()) {
-                            val len = output?.text?.length!!
-                            output?.text = output?.text?.subSequence(0, len-1)
+                            val len = output?.text!!.length
+                            output?.text = output?.text?.slice(0..<len-1)
                         }
                     }
                 }
@@ -112,5 +125,14 @@ class CalculatorFragment : Fragment() {
         }
 
         super.onViewCreated(view, savedInstanceState)
+    }
+
+    private fun addSymbol(symbol : CharSequence) {
+        binding.output.append(symbol)
+        binding.scroll.fullScroll(HorizontalScrollView.FOCUS_RIGHT)
+    }
+
+    override fun onDestroyView(){
+        super.onDestroyView()
     }
 }

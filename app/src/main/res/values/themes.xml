@@ -5,14 +5,11 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <style name="Theme.Calculator" parent="Base.Theme.Calculator">
-        <item name="cornerRadius">100dp</item>
-        <item name="cardCornerRadius">100dp</item>
-    </style>
+    <style name="Theme.Calculator" parent="Base.Theme.Calculator"/>
     <style name="Calculator.Output" parent="Base.Theme.Calculator">
-        <item name="android:textAlignment">textEnd</item>
         <item name="android:textSize">50sp</item>
     </style>
+
     <style name="Calculator.Button" parent="Base.Theme.Calculator">
         <item name="android:textSize">32sp</item>
         <item name="android:layout_margin">3dp</item>
@@ -20,18 +17,22 @@
         <item name="android:layout_width">73dp</item>
         <item name="backgroundTint">#FFFFFF</item>
     </style>
-    <style name="Calculator.NumberButton" parent="Calculator.Button">
+
+    <style name="Button.Number" parent="Calculator.Button">
         <item name="android:textColor">@color/black</item>
     </style>
-    <style name="Calculator.OperationButton" parent="Calculator.Button">
+
+    <style name="Button.Operation" parent="Calculator.Button">
         <item name="android:textColor">#08AFF7</item>
     </style>
-    <style name="Calculator.EqualButton" parent="Calculator.Button">
+
+    <style name="Button.Equal" parent="Calculator.Button">
         <item name="backgroundTint">#08AFF7</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="Calculator.OtherButton" parent="Calculator.Button">
+
+    <style name="Button.Other" parent="Calculator.Button">
         <item name="android:textColor">#08AFF7</item>
         <item name="android:textSize">25sp</item>
         <item name="android:textStyle">bold</item>

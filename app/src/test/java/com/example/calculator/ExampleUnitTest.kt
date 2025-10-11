@@ -14,13 +14,13 @@ class ExampleUnitTest {
 
     @Test
     fun rpn() {
-        var answer : Double = RPNCalculator("2+2*2").answer
+        var answer = RPNCalculator("2+2*2").answer.toDouble()
         assertEquals(6.0,answer, 0.0)
-        answer = RPNCalculator("2*2+2").answer
+        answer = RPNCalculator("2*2+2").answer.toDouble()
         assertEquals(6.0,answer, 0.0)
-        answer = RPNCalculator("(2*2)+2").answer
+        answer = RPNCalculator("(2*2)+2").answer.toDouble()
         assertEquals(6.0,answer, 0.0)
-        answer = RPNCalculator("2*(2+2)").answer
+        answer = RPNCalculator("2*(2+2)").answer.toDouble()
         assertEquals(8.0,answer, 0.0)
     }
 }
