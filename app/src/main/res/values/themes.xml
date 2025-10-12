@@ -8,6 +8,7 @@
     <style name="Theme.Calculator" parent="Base.Theme.Calculator"/>
     <style name="Calculator.Output" parent="Base.Theme.Calculator">
         <item name="android:textSize">50sp</item>
+        <item name="android:textColor">@color/black</item>
     </style>
 
     <style name="Calculator.Button" parent="Base.Theme.Calculator">
